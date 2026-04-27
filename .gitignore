@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+
+# Estado runtime del hook (NO commitear nunca)
+state/
+events/
+*.pid
+*.port
+*.log
+sessions.json
+
+# Sandbox de pruebas
+sandbox/
