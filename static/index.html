@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Timeline</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="live-dot" id="dot"></div>
+  <div class="session-id" id="chip">connecting…</div>
+  <div class="cw-wrap">
+    <div class="cw-label">Context Window</div>
+    <div class="cw-track"><div class="cw-fill" id="hfill"></div></div>
+    <div class="cw-text" id="htxt">—</div>
+  </div>
+</header>
+
+<main>
+  <div id="scroll-area">
+    <div id="zoom-bar">
+      <button class="zb" id="zoom-out">−</button>
+      <span id="zoom-label">100%</span>
+      <button class="zb" id="zoom-in">+</button>
+      <button class="zb" id="zoom-fit">Fit</button>
+      <span style="color:var(--muted2);font-size:10px;margin-left:4px">Ctrl+scroll</span>
+    </div>
+    <div id="graph-wrap">
+      <svg id="graph" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+  <div class="resizer" id="resizer" title="Drag to resize"></div>
+  <aside id="sidebar">
+    <div class="sb-section">
+      <h3>Context Window</h3>
+      <div class="meter-row"><div class="meter-fill" id="smeter"></div></div>
+      <div class="meter-label" id="smtxt">—</div>
+      <div class="bkd-grid" id="bkd"></div>
+    </div>
+    <div class="sb-section" style="flex:1">
+      <h3>Subagents</h3>
+      <div id="subs"></div>
+    </div>
+  </aside>
+</main>
+
+<div class="legend" id="leg"></div>
+<div id="tooltip"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
