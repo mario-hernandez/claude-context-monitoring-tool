@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif}
+  html,body{width:1600px;height:600px;overflow:hidden}
+  body{
+    background:#0a0d12;
+    background-image:
+      radial-gradient(circle at 18% 35%, rgba(188,140,255,.12) 0, transparent 38%),
+      radial-gradient(circle at 82% 70%, rgba(57,197,207,.10) 0, transparent 42%),
+      linear-gradient(135deg, #0a0d12 0%, #0f1217 100%);
+    color:#e6edf3;
+    display:grid;
+    grid-template-columns: 1fr 720px;
+    align-items:center;
+    padding:0 64px 0 80px;
+    gap:48px;
+    position:relative;
+  }
+
+  /* Subtle grid */
+  body::before{
+    content:'';
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 80% 70% at center, black 30%, transparent 80%);
+    pointer-events:none;
+  }
+
+  .left{position:relative;z-index:2;max-width:740px}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;
+    border-radius:999px;
+    background:rgba(57,197,207,.08);
+    border:1px solid rgba(57,197,207,.25);
+    color:#7ee0e6;
+    font-size:13px;font-weight:500;letter-spacing:.3px;
+    margin-bottom:28px;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:#3fb950;box-shadow:0 0 8px #3fb950}
+
+  h1{
+    font-size:74px;
+    line-height:1.05;
+    font-weight:800;
+    letter-spacing:-.025em;
+    margin-bottom:24px;
+    color:#fff;
+  }
+  h1 .hl{
+    background:linear-gradient(135deg,#bc8cff 0%,#5b8dff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h1 .hl-2{
+    background:linear-gradient(135deg,#fb923c 0%,#f59e0b 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  .tagline{
+    font-size:21px;
+    line-height:1.55;
+    color:#9aa5b1;
+    margin-bottom:36px;
+    max-width:620px;
+    font-weight:400;
+  }
+  .tagline strong{color:#cdd5dc;font-weight:600}
+
+  .stack{
+    display:flex;gap:10px;flex-wrap:wrap;
+  }
+  .pill{
+    padding:7px 14px;
+    border-radius:8px;
+    background:#161b22;
+    border:1px solid #30363d;
+    color:#cdd5dc;
+    font-size:13px;font-weight:500;
+    font-family:'SF Mono','JetBrains Mono',monospace;
+  }
+  .pill .accent{color:#3fb950}
+
+  /* Right panel: stylized dashboard mock */
+  .right{position:relative;z-index:2;height:480px}
+
+  .dash{
+    width:100%;height:100%;
+    background:#0d1117;
+    border:1px solid #30363d;
+    border-radius:14px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(188,140,255,.05);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .dash-header{
+    background:#161b22;
+    padding:14px 20px;
+    border-bottom:1px solid #30363d;
+    display:flex;align-items:center;gap:14px;
+  }
+  .live{width:8px;height:8px;border-radius:50%;background:#3fb950;box-shadow:0 0 6px #3fb950}
+  .sid{
+    background:#0d1117;border:1px solid #30363d;border-radius:6px;
+    padding:3px 10px;font-size:11px;font-family:monospace;color:#7d8590;
+  }
+  .meter-wrap{flex:1;display:flex;flex-direction:column;gap:5px}
+  .meter-label{font-size:10px;color:#7d8590;text-transform:uppercase;letter-spacing:.5px}
+  .meter-track{height:8px;background:#21262d;border-radius:4px;overflow:hidden;display:flex}
+  .meter-fill-cr{width:18%;background:#1d4ed8}
+  .meter-fill-cc{width:0.7%;background:#3b82f6}
+  .meter-fill-out{width:0.4%;background:#fb923c}
+  .meter-text{font-size:11px;color:#7d8590;font-family:monospace}
+
+  .dash-body{
+    flex:1;padding:24px;
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap:18px;
+    position:relative;
+  }
+  .col{display:flex;flex-direction:column;gap:8px;align-items:center;min-width:0}
+  .col-head{
+    width:100%;
+    padding:8px 12px;
+    background:#1c2128;
+    border:1px solid #30363d;
+    border-radius:6px;
+    font-size:11px;font-weight:600;text-align:center;
+    color:#cdd5dc;
+    text-overflow:ellipsis;overflow:hidden;white-space:nowrap;
+  }
+  .col-head.main{background:#1f2730;border-color:#5b8dff}
+  .col-head.purple{border-color:#bc8cff;color:#d0bdff}
+  .col-head.cyan{border-color:#39c5cf;color:#7ee0e6}
+
+  .node{
+    width:100%;
+    padding:6px 10px;
+    border-radius:5px;
+    font-size:10px;font-family:'SF Mono',monospace;
+    border-left:3px solid;
+    background:#161b22;
+    color:#cdd5dc;
+    display:flex;align-items:center;gap:6px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .n-bash{border-color:#f85149;background:rgba(248,81,73,.08)}
+  .n-read{border-color:#3fb950;background:rgba(63,185,80,.08)}
+  .n-edit{border-color:#fb923c;background:rgba(251,146,60,.08)}
+  .n-task{border-color:#bc8cff;background:rgba(188,140,255,.08)}
+  .n-grep{border-color:#39c5cf;background:rgba(57,197,207,.08)}
+  .n-pend{opacity:.5}
+
+  .pulse{
+    width:6px;height:6px;border-radius:50%;flex-shrink:0;
+  }
+  .p-bash{background:#f85149}.p-read{background:#3fb950}.p-edit{background:#fb923c}.p-task{background:#bc8cff}.p-grep{background:#39c5cf}
+
+  .label{font-weight:600;flex-shrink:0}
+
+  /* Edges (curves connecting Task to subagents) */
+  .edge{
+    position:absolute;
+    border-top:2px dashed rgba(188,140,255,.4);
+    pointer-events:none;
+  }
+</style>
+</head>
+<body>
+
+<div class="left">
+  <div class="badge"><span class="dot"></span>Open source · Pure Python stdlib</div>
+  <h1>See your <span class="hl">Claude Code</span> session like it's <span class="hl-2">DevTools</span></h1>
+  <p class="tagline">Live git-graph of every tool call your main agent and subagents are running. Real <strong>Opus 1M</strong> context meter that finally tells the truth. Zero dependencies.</p>
+  <div class="stack">
+    <span class="pill"><span class="accent">$</span> 1 file · 749 LOC</span>
+    <span class="pill">stdlib only</span>
+    <span class="pill">SSE live updates</span>
+    <span class="pill">~/.claude/projects native</span>
+  </div>
+</div>
+
+<div class="right">
+  <div class="dash">
+    <div class="dash-header">
+      <div class="live"></div>
+      <div class="sid">64f7ffc4-12ad-4a6e</div>
+      <div class="meter-wrap">
+        <div class="meter-label">Context Window · Opus 4.7 1M</div>
+        <div class="meter-track">
+          <div class="meter-fill-cr"></div>
+          <div class="meter-fill-cc"></div>
+          <div class="meter-fill-out"></div>
+        </div>
+        <div class="meter-text">213,787 / 1,000,000 (21.4%)</div>
+      </div>
+    </div>
+    <div class="dash-body">
+      <div class="col">
+        <div class="col-head main">main</div>
+        <div class="node n-task"><span class="pulse p-task"></span><span class="label">Task</span><span>fork research</span></div>
+        <div class="node n-bash"><span class="pulse p-bash"></span><span class="label">Bash</span><span>git status</span></div>
+        <div class="node n-read"><span class="pulse p-read"></span><span class="label">Read</span><span>context-timeline.py</span></div>
+        <div class="node n-edit"><span class="pulse p-edit"></span><span class="label">Edit</span><span>+44 −8</span></div>
+        <div class="node n-task"><span class="pulse p-task"></span><span class="label">Task</span><span>oss audit</span></div>
+        <div class="node n-bash"><span class="pulse p-bash"></span><span class="label">Bash</span><span>git push origin</span></div>
+      </div>
+      <div class="col">
+        <div class="col-head purple">claude-code-guide</div>
+        <div class="node n-grep"><span class="pulse p-grep"></span><span class="label">Grep</span><span>FORK_SUBAGENT</span></div>
+        <div class="node n-bash"><span class="pulse p-bash"></span><span class="label">Bash</span><span>strings binary</span></div>
+        <div class="node n-read"><span class="pulse p-read"></span><span class="label">Read</span><span>docs.claude.com</span></div>
+        <div class="node n-pend n-task"><span class="pulse p-task"></span><span class="label">Task</span><span>verify /fork</span></div>
+      </div>
+      <div class="col">
+        <div class="col-head cyan">general-purpose</div>
+        <div class="node n-grep"><span class="pulse p-grep"></span><span class="label">Grep</span><span>awesome-claude</span></div>
+        <div class="node n-read"><span class="pulse p-read"></span><span class="label">Read</span><span>github trending</span></div>
+        <div class="node n-grep"><span class="pulse p-grep"></span><span class="label">Grep</span><span>monitoring tool</span></div>
+        <div class="node n-bash"><span class="pulse p-bash"></span><span class="label">Bash</span><span>gh search repos</span></div>
+        <div class="node n-pend n-read"><span class="pulse p-read"></span><span class="label">Read</span><span>aitmpl.com</span></div>
+      </div>
+      <div class="col">
+        <div class="col-head purple">code-reviewer</div>
+        <div class="node n-read"><span class="pulse p-read"></span><span class="label">Read</span><span>diff context-timeline</span></div>
+        <div class="node n-grep"><span class="pulse p-grep"></span><span class="label">Grep</span><span>security audit</span></div>
+        <div class="node n-pend n-edit"><span class="pulse p-edit"></span><span class="label">Edit</span><span>review notes</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

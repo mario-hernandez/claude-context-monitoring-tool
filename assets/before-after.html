@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif}
+  html,body{width:1600px;height:560px;overflow:hidden}
+  body{
+    background:#0a0d12;
+    background-image:
+      linear-gradient(135deg,#0a0d12 0%, #0f1217 100%);
+    color:#e6edf3;
+    padding:48px 56px;
+    display:grid;
+    grid-template-columns: 1fr 100px 1fr;
+    gap:32px;
+    align-items:center;
+  }
+
+  .panel{
+    border-radius:16px;
+    padding:36px 36px;
+    border:1px solid #30363d;
+    background:#0d1117;
+    height:430px;
+    display:flex;flex-direction:column;
+    position:relative;
+    overflow:hidden;
+  }
+  .panel::before{
+    content:'';position:absolute;inset:0;
+    pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+    background-size:32px 32px;
+    mask-image:radial-gradient(ellipse 80% 80% at center, black 30%, transparent 90%);
+  }
+
+  .label-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;
+    margin-bottom:18px;
+    align-self:flex-start;
+  }
+  .panel.bad .label-tag{color:#f85149}
+  .panel.good .label-tag{color:#3fb950}
+  .label-tag .dot{width:8px;height:8px;border-radius:50%}
+  .panel.bad .label-tag .dot{background:#f85149;box-shadow:0 0 10px #f85149}
+  .panel.good .label-tag .dot{background:#3fb950;box-shadow:0 0 10px #3fb950}
+
+  h2{
+    font-size:30px;line-height:1.2;font-weight:700;
+    color:#fff;margin-bottom:8px;letter-spacing:-.015em;
+  }
+  .subtitle{
+    font-size:15px;color:#8b949e;margin-bottom:28px;font-weight:400;
+  }
+
+  /* Big meter */
+  .big-meter{
+    flex:1;
+    display:flex;flex-direction:column;justify-content:center;
+    gap:10px;
+  }
+  .meter-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:6px;
+  }
+  .meter-pct{
+    font-size:64px;font-weight:800;
+    letter-spacing:-.025em;font-family:'SF Pro Display',-apple-system,sans-serif;
+    line-height:1;
+  }
+  .panel.bad .meter-pct{color:#f85149}
+  .panel.good .meter-pct{color:#7ee0e6}
+
+  .meter-state{
+    font-size:13px;font-weight:600;
+    padding:5px 12px;border-radius:6px;
+  }
+  .panel.bad .meter-state{background:rgba(248,81,73,.15);color:#ff8c84;border:1px solid rgba(248,81,73,.35)}
+  .panel.good .meter-state{background:rgba(63,185,80,.15);color:#7ee49a;border:1px solid rgba(63,185,80,.35)}
+
+  .bar-track{
+    height:14px;background:#21262d;border-radius:7px;overflow:hidden;
+    border:1px solid #30363d;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.3);
+  }
+  .bar-fill{height:100%;border-radius:7px;transition:width .5s}
+  .panel.bad .bar-fill{
+    width:89.3%;
+    background:linear-gradient(90deg, #1d4ed8 0%, #3b82f6 65%, #f85149 100%);
+    box-shadow:0 0 16px rgba(248,81,73,.35);
+  }
+  .panel.good .bar-fill{
+    width:17.9%;
+    background:linear-gradient(90deg, #1d4ed8 0%, #3b82f6 70%, #fb923c 100%);
+  }
+
+  .numbers{
+    font-size:15px;color:#8b949e;font-family:'SF Mono',monospace;
+    margin-top:14px;
+    display:flex;justify-content:space-between;
+  }
+  .numbers strong{color:#cdd5dc;font-weight:600}
+  .numbers .limit{color:#7d8590}
+
+  .reality{
+    margin-top:16px;
+    font-size:13px;color:#7d8590;line-height:1.55;
+    padding-top:16px;border-top:1px solid #21262d;
+  }
+  .reality strong{color:#e6edf3}
+
+  /* Arrow */
+  .arrow{
+    display:flex;align-items:center;justify-content:center;
+    height:100%;
+  }
+  .arrow svg{width:90px;height:90px;color:#39c5cf;filter:drop-shadow(0 0 20px rgba(57,197,207,.3))}
+
+  /* Header text above */
+  .top-banner{
+    grid-column:1 / -1;
+    margin-bottom:0;text-align:center;
+    margin-top:-8px;
+  }
+  .top-tag{
+    display:inline-block;font-size:13px;font-weight:600;
+    text-transform:uppercase;letter-spacing:1.5px;
+    color:#bc8cff;
+  }
+  .top-h{
+    font-size:34px;font-weight:700;color:#fff;
+    margin-top:4px;letter-spacing:-.015em;
+  }
+</style>
+</head>
+<body>
+
+<div class="panel bad">
+  <div class="label-tag"><span class="dot"></span>Without this fork</div>
+  <h2>Every other monitor lies</h2>
+  <div class="subtitle">Hardcoded 200K limit. False alarm at 89%.</div>
+  <div class="big-meter">
+    <div class="meter-head">
+      <div class="meter-pct">89%</div>
+      <div class="meter-state">CRITICAL · COMPACT NOW</div>
+    </div>
+    <div class="bar-track"><div class="bar-fill"></div></div>
+    <div class="numbers">
+      <span><strong>178,581</strong> tokens used</span>
+      <span class="limit">/ 200,000 limit</span>
+    </div>
+  </div>
+  <div class="reality">
+    Same session. Same token count. <strong>The limit is wrong.</strong> You're on Opus 4.7 with the 1M context window and the meter has no idea.
+  </div>
+</div>
+
+<div class="arrow">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14M13 6l6 6-6 6"/>
+  </svg>
+</div>
+
+<div class="panel good">
+  <div class="label-tag"><span class="dot"></span>With this fork</div>
+  <h2>Tells you the truth</h2>
+  <div class="subtitle">Auto-detects Opus 1M. Accurate at 17.9%.</div>
+  <div class="big-meter">
+    <div class="meter-head">
+      <div class="meter-pct">17.9%</div>
+      <div class="meter-state">PLENTY OF ROOM</div>
+    </div>
+    <div class="bar-track"><div class="bar-fill"></div></div>
+    <div class="numbers">
+      <span><strong>178,581</strong> tokens used</span>
+      <span class="limit">/ 1,000,000 limit</span>
+    </div>
+  </div>
+  <div class="reality">
+    Reads <code style="color:#7ee0e6;font-family:'SF Mono',monospace">~/.claude/settings.json</code>, finds <code style="color:#7ee0e6;font-family:'SF Mono',monospace">"opus[1m]"</code>, sets the limit to 1M. <strong>You see what's actually happening.</strong>
+  </div>
+</div>
+
+</body>
+</html>
