@@ -649,7 +649,15 @@ def _maybe_open_browser(session_id: str, port: int):
     else:
         webbrowser.open(url, new=0, autoraise=False)
 
+def _is_interactive_session() -> bool:
+    """True only for the interactive `claude` REPL. False for `claude -p`,
+    SDK calls, or anything that sets CLAUDE_CODE_ENTRYPOINT to something
+    other than "cli". Lets us skip the dashboard for headless one-shots."""
+    return os.environ.get("CLAUDE_CODE_ENTRYPOINT", "") == "cli"
+
 def mode_server_start():
+    if not _is_interactive_session():
+        return
     try:
         payload = json.load(sys.stdin)
     except Exception:
@@ -676,6 +684,8 @@ def mode_server_start():
         print(f"[context-timeline] Server failed to start. Log: {_log_file()}", file=sys.stderr)
 
 def mode_event(event_name: str):
+    if not _is_interactive_session():
+        return
     try:
         payload = json.load(sys.stdin)
     except Exception:
